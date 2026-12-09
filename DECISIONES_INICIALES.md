@@ -19,5 +19,5 @@ App de gestión personal: el usuario registra sus gastos (e ingresos) y ve en qu
 
 ## Stack mínimo
 - Frontend: React + Vite → rápido para construir el dashboard.
-- Backend + BD + Auth: Supabase (PostgreSQL) → login, permisos y API listos sin servidor propio.
+- Backend: Node.js/Express (API REST) + BD + Auth: Supabase (PostgreSQL) → login, permisos y API listos sin servidor propio.
 - Hosting: Vercel → despliegue gratis y automático desde GitHub.
