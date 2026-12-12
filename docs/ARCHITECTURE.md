@@ -31,7 +31,9 @@ pryGuardadito/
 │       ├── api/           # Llamadas fetch a la API REST
 │       ├── features/      # auth, movimientos, categorias, presupuestos, dashboard
 │       ├── components/    # UI reutilizable
-│       └── utils/         # Formato MXN y fechas
+│       ├── styles/        # theme.css (tokens de Tailwind)
+│       ├── types/         # Tipos compartidos (finanzas.ts)
+│       └── utils/         # Formato MXN, fechas y cálculo de presupuestos
 └── backend/
     ├── .env.example
     ├── package.json
