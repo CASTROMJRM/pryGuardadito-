@@ -1,8 +1,24 @@
+# Variables de entorno y llaves (nunca se suben)
 .env
 .env.*
+!.env.example
+
+# Dependencias
 node_modules/
+
+# Builds y reportes generados
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Logs
+*.log
+
+# Sistema operativo
 .DS_Store
 Thumbs.db
-*.log
+
+# Editores
 .vscode/
 .idea/

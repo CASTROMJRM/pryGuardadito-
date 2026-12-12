@@ -3,8 +3,9 @@
 ## Stack
 | Capa | Tecnología | Versión |
 |---|---|---|
-| Frontend | React + Vite + TypeScript | React 19, Vite 7, TS 5 |
+| Frontend | React + Vite + TypeScript | React 19, Vite 8, TS 6 |
 | Estilos / Gráficas | Tailwind CSS / Recharts | 4 / 3 |
+| Iconos | lucide-react (iconos de línea) | 1 |
 | Backend | Node.js + Express (API REST) | Node 22 LTS, Express 5 |
 | Validación | Zod | 3 |
 | Base de datos y Auth | Supabase (PostgreSQL + Auth) | supabase-js 2 |
