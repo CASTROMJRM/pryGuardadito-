@@ -1,4 +1,4 @@
-# Guardadito git add .
+# Guardadito
 Tu dinero, claro y bajo control.
 
 Guardadito es una app web para registrar tus ingresos y gastos, organizarlos por categoría, poner presupuestos mensuales y ver en qué se va tu dinero.
@@ -36,4 +36,4 @@ npm run dev
 - [AGENTS.md](AGENTS.md) — reglas para agentes de IA
 
 ## Estado
-Fase 1: documentación completa. Código desde la Semana 2.
+Fase 2: dashboard con datos mock, estructura modular (core / shared / features) y navegación base.

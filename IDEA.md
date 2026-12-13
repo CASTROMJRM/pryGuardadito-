@@ -7,4 +7,4 @@
 1. Registro rápido de ingresos y gastos con categorías.
 2. Presupuesto mensual por categoría con alertas al excederlo.
 3. Dashboard con balance, gráficas de gasto y progreso de ahorro.
-**Stack:** React + Vite, Supabase y Vercel (ver DECISIONES_INICIALES.md)
+**Stack:** React + Vite, Node.js + Express (API REST), Supabase, Vercel y Render (ver [docs/DECISIONS.md](docs/DECISIONS.md))
