@@ -15,5 +15,6 @@
 | 11 | Vercel (frontend) y Render (API) | Un solo hosting | Cada parte se despliega por separado y gratis |
 | 12 | Validación con Zod en la API | Validar solo en el frontend | El backend no confía en datos del cliente |
 | 13 | Exportar CSV en fase 2 | Incluirlo en el MVP | Prioridad baja |
+| 14 | Iconos con lucide-react | Otra librería de iconos o SVG sueltos | Iconos de línea consistentes, ligeros y con tree-shaking |
 
 > Cada cambio técnico nuevo se agrega como una fila al final.

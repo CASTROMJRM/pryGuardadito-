@@ -3,8 +3,9 @@
 ## Stack
 | Capa | Tecnología | Versión |
 |---|---|---|
-| Frontend | React + Vite + TypeScript | React 19, Vite 7, TS 5 |
+| Frontend | React + Vite + TypeScript | React 19, Vite 8, TS 6 |
 | Estilos / Gráficas | Tailwind CSS / Recharts | 4 / 3 |
+| Iconos | lucide-react (iconos de línea) | 1 |
 | Backend | Node.js + Express (API REST) | Node 22 LTS, Express 5 |
 | Validación | Zod | 3 |
 | Base de datos y Auth | Supabase (PostgreSQL + Auth) | supabase-js 2 |
@@ -30,7 +31,9 @@ pryGuardadito/
 │       ├── api/           # Llamadas fetch a la API REST
 │       ├── features/      # auth, movimientos, categorias, presupuestos, dashboard
 │       ├── components/    # UI reutilizable
-│       └── utils/         # Formato MXN y fechas
+│       ├── styles/        # theme.css (tokens de Tailwind)
+│       ├── types/         # Tipos compartidos (finanzas.ts)
+│       └── utils/         # Formato MXN, fechas y cálculo de presupuestos
 └── backend/
     ├── .env.example
     ├── package.json
