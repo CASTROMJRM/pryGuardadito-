@@ -36,7 +36,7 @@ pryGuardadito/
 │       ├── shared/
 │       │   ├── ui/            # Button, Card, Avatar, IconBox, StatCard, categoryIcons
 │       │   └── types/         # Tipos compartidos (finanzas.ts)
-│       └── features/          # Un módulo por función del MVP
+│       └── features/          # Un módulo por función del MVP (cada uno expone un index.ts)
 │           ├── auth/          # ui/ logic/ data/  (login y registro)
 │           ├── dashboard/     # ui/ logic/ data/  (resumen del mes)
 │           ├── movimientos/   # ui/ logic/ data/  (CRUD de ingresos y gastos)
