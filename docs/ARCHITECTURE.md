@@ -27,13 +27,21 @@ pryGuardadito/
 │   ├── package.json
 │   └── src/
 │       ├── main.tsx
-│       ├── App.tsx        # Rutas
-│       ├── api/           # Llamadas fetch a la API REST
-│       ├── features/      # auth, movimientos, categorias, presupuestos, dashboard
-│       ├── components/    # UI reutilizable
-│       ├── styles/        # theme.css (tokens de Tailwind)
-│       ├── types/         # Tipos compartidos (finanzas.ts)
-│       └── utils/         # Formato MXN, fechas y cálculo de presupuestos
+│       ├── App.tsx            # Elige la vista según la ruta
+│       ├── core/
+│       │   ├── router/        # rutas.ts y useRuta.ts (navegación por hash)
+│       │   ├── layout/        # AppLayout, Sidebar, TopBar, BottomNav, NavItem
+│       │   ├── styles/        # theme.css (tokens de Tailwind)
+│       │   └── utils/         # Formato MXN y fechas
+│       ├── shared/
+│       │   ├── ui/            # Button, Card, Avatar, IconBox, StatCard, categoryIcons
+│       │   └── types/         # Tipos compartidos (finanzas.ts)
+│       └── features/          # Un módulo por función del MVP (cada uno expone un index.ts)
+│           ├── auth/          # ui/ logic/ data/  (login y registro)
+│           ├── dashboard/     # ui/ logic/ data/  (resumen del mes)
+│           ├── movimientos/   # ui/ logic/ data/  (CRUD de ingresos y gastos)
+│           ├── presupuestos/  # ui/ logic/ data/  (límites y avisos 80% / 100%)
+│           └── categorias/    # ui/ logic/ data/  (base y propias)
 └── backend/
     ├── .env.example
     ├── package.json
@@ -57,6 +65,15 @@ pryGuardadito/
 - **categorias:** categorías base (solo lectura) y propias del usuario.
 - **presupuestos:** límites mensuales por categoría y cálculo de avisos 80% / 100%.
 - **resumen:** totales del mes, balance y gasto por categoría para el dashboard.
+
+## Reglas de módulos (frontend)
+- Cada módulo tiene 3 capas: `ui/` (pantallas y componentes), `logic/` (hooks, estado y reglas) y `data/` (modelos, mocks y servicios).
+- `ui/` nunca importa de `data/`: siempre pasa por `logic/`.
+- Solo `data/` hablará con la API REST (Fase 3). Hoy devuelve datos mock.
+- `features/` puede importar de `core/` y `shared/`. `core/` y `shared/` no importan de `features/` (excepto `App.tsx` y `core/router`).
+- Un módulo usa otro solo a través de su `index.ts`.
+- Navegación por hash (`#/movimientos`) con `core/router`, sin librerías.
+- Ningún archivo pasa de ~200 líneas.
 
 ## Flujo técnico
 1. El frontend hace login con Supabase Auth y obtiene un JWT.

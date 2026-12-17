@@ -1,0 +1,5 @@
+export { default as BudgetAlert } from './ui/BudgetAlert'
+export { default as BudgetRow } from './ui/BudgetRow'
+export { default as PresupuestosPage } from './ui/PresupuestosPage'
+export { estadoPresupuesto, porcentajeUso } from './logic/calculo'
+export type { EstadoPresupuesto } from './logic/calculo'

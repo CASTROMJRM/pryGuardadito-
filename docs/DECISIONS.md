@@ -16,5 +16,7 @@
 | 12 | Validación con Zod en la API | Validar solo en el frontend | El backend no confía en datos del cliente |
 | 13 | Exportar CSV en fase 2 | Incluirlo en el MVP | Prioridad baja |
 | 14 | Iconos con lucide-react | Otra librería de iconos o SVG sueltos | Iconos de línea consistentes, ligeros y con tree-shaking |
+| 15 | Estructura feature-first (core/shared/features con ui/logic/data) | Carpetas por tipo (components/, screens/) | Cada módulo aislado; la IA solo toca los archivos que necesita |
+| 16 | Navegación por hash sin librería | react-router | La lección pide no instalar paquetes; se puede migrar después |
 
 > Cada cambio técnico nuevo se agrega como una fila al final.

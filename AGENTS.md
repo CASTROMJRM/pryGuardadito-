@@ -7,6 +7,8 @@
 
 ## Reglas de oro
 - Archivos pequeños y modulares (máximo ~200 líneas).
+- Frontend feature-first: cada módulo vive en `frontend/src/features/<modulo>/` con `ui/`, `logic/` y `data/`. Ver "Reglas de módulos" en `docs/ARCHITECTURE.md`.
+- Si creas o mueves una carpeta, actualiza el árbol de `docs/ARCHITECTURE.md` en el mismo commit.
 - No instales librerías nuevas sin preguntar primero.
 - El frontend nunca habla directo con la base de datos: todo pasa por la API REST en `backend/`.
 - En el backend: routes → controllers → services. Solo los services consultan Supabase.
