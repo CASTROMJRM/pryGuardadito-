@@ -1,3 +1,4 @@
+import { useMovimientos } from '../../movimientos'
 import { useResumenMes } from '../logic/useResumenMes'
 import { useUsuario } from '../logic/useUsuario'
 import DashboardContent from './DashboardContent'
@@ -7,9 +8,7 @@ import EmptyState from './EmptyState'
 export default function DashboardPage() {
   const usuario = useUsuario()
   const { periodo, cambiarMes, resumen, hayMovimientos } = useResumenMes()
-
-  // Pendiente: abrir el formulario de registro cuando exista.
-  const registrarMovimiento = undefined
+  const { abrirFormulario } = useMovimientos()
 
   return (
     <>
@@ -18,12 +17,12 @@ export default function DashboardPage() {
         anio={periodo.anio}
         mes={periodo.mes}
         onCambiarMes={cambiarMes}
-        onRegistrar={registrarMovimiento}
+        onRegistrar={abrirFormulario}
       />
       {hayMovimientos && resumen ? (
         <DashboardContent resumen={resumen} />
       ) : (
-        <EmptyState mes={periodo.mes} onRegistrar={registrarMovimiento} />
+        <EmptyState mes={periodo.mes} onRegistrar={abrirFormulario} />
       )}
     </>
   )

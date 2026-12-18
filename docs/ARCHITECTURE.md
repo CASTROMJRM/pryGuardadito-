@@ -34,7 +34,7 @@ pryGuardadito/
 │       │   ├── styles/        # theme.css (tokens de Tailwind)
 │       │   └── utils/         # Formato MXN y fechas
 │       ├── shared/
-│       │   ├── ui/            # Button, Card, Avatar, IconBox, StatCard, categoryIcons
+│       │   ├── ui/            # Button, Card, Avatar, IconBox, Modal, StatCard, categoryIcons
 │       │   └── types/         # Tipos compartidos (finanzas.ts)
 │       └── features/          # Un módulo por función del MVP (cada uno expone un index.ts)
 │           ├── auth/          # ui/ logic/ data/  (login y registro)

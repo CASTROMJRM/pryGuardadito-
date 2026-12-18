@@ -5,7 +5,7 @@ import { useRuta } from './core/router/useRuta'
 import { LoginPage } from './features/auth'
 import { CategoriasPage } from './features/categorias'
 import { DashboardPage, useUsuario } from './features/dashboard'
-import { MovimientosPage } from './features/movimientos'
+import { MovimientoForm, MovimientosPage, MovimientosProvider, useMovimientos } from './features/movimientos'
 import { PresupuestosPage } from './features/presupuestos'
 
 const PAGINAS: Record<Exclude<IdRuta, 'login'>, ComponentType> = {
@@ -15,16 +15,27 @@ const PAGINAS: Record<Exclude<IdRuta, 'login'>, ComponentType> = {
   categorias: CategoriasPage,
 }
 
+/** Layout, vista actual y formulario de registro (se abre desde cualquier vista). */
+function Contenido({ pagina: Pagina }: { pagina: ComponentType }) {
+  const usuario = useUsuario()
+  const { formularioAbierto, abrirFormulario } = useMovimientos()
+
+  return (
+    <AppLayout usuario={usuario.nombre} onRegistrar={abrirFormulario}>
+      <Pagina />
+      {formularioAbierto && <MovimientoForm />}
+    </AppLayout>
+  )
+}
+
 export default function App() {
   const ruta = useRuta()
-  const usuario = useUsuario()
 
   if (ruta.id === 'login') return <LoginPage />
 
-  const Pagina = PAGINAS[ruta.id]
   return (
-    <AppLayout usuario={usuario.nombre}>
-      <Pagina />
-    </AppLayout>
+    <MovimientosProvider>
+      <Contenido pagina={PAGINAS[ruta.id]} />
+    </MovimientosProvider>
   )
 }

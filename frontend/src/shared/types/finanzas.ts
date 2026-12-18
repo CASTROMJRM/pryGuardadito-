@@ -10,6 +10,12 @@ export interface Movimiento {
   fecha: string
 }
 
+export interface Categoria {
+  nombre: string
+  /** Tipos de movimiento que admite */
+  tipo: TipoMovimiento | 'ambos'
+}
+
 export interface GastoCategoria {
   categoria: string
   monto: number
