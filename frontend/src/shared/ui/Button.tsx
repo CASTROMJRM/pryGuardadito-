@@ -2,13 +2,14 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variante?: 'primaria'
+  variante?: 'primaria' | 'secundaria'
   icono?: LucideIcon
   children: ReactNode
 }
 
 const VARIANTES = {
   primaria: 'bg-primario text-superficie hover:bg-primario/90',
+  secundaria: 'border border-borde bg-superficie text-tinta hover:bg-gris-100',
 }
 
 export default function Button({

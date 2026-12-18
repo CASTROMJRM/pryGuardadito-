@@ -1,8 +1,44 @@
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
+import { formatoMXN } from '../../../core/utils/formatoMXN'
+import Button from '../../../shared/ui/Button'
+import Card from '../../../shared/ui/Card'
+import { useFiltroMovimientos } from '../logic/useFiltroMovimientos'
+import type { FiltroTipo } from '../logic/useFiltroMovimientos'
+import { useMovimientos } from '../logic/useMovimientos'
+import FiltrosMovimientos from './FiltrosMovimientos'
+import MovementRow from './MovementRow'
+
 export default function MovimientosPage() {
+  const { movimientos, hoy, abrirFormulario } = useMovimientos()
+  const [busqueda, setBusqueda] = useState('')
+  const [tipo, setTipo] = useState<FiltroTipo>('todos')
+  const { filtrados, totalGastos, totalIngresos } = useFiltroMovimientos(movimientos, busqueda, tipo)
+  const cantidad = `${filtrados.length} ${filtrados.length === 1 ? 'movimiento' : 'movimientos'}`
+
   return (
-    <section className="rounded-lg border border-borde bg-superficie px-6 py-14 text-center">
-      <h1 className="text-2xl font-bold text-tinta">Movimientos</h1>
-      <p className="mt-1 text-sm text-texto-suave">Próximamente</p>
-    </section>
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-lg font-bold text-tinta lg:text-2xl">Movimientos</h1>
+        <Button icono={Plus} onClick={abrirFormulario}>
+          Registrar movimiento
+        </Button>
+      </div>
+      <FiltrosMovimientos busqueda={busqueda} tipo={tipo} onBuscar={setBusqueda} onCambiarTipo={setTipo} />
+      <p className="text-sm tabular-nums text-texto-suave" aria-live="polite">
+        {cantidad} · {formatoMXN(totalGastos)} gastos · {formatoMXN(totalIngresos)} ingresos
+      </p>
+      <Card>
+        {filtrados.length > 0 ? (
+          <ul className="-my-2.5">
+            {filtrados.map((m) => (
+              <MovementRow key={m.id} movimiento={m} hoy={hoy} />
+            ))}
+          </ul>
+        ) : (
+          <p className="py-10 text-center text-sm text-texto-suave">No hay movimientos que coincidan con tu búsqueda.</p>
+        )}
+      </Card>
+    </>
   )
 }

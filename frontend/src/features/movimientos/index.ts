@@ -1,2 +1,5 @@
 export { default as MovementList } from './ui/MovementList'
 export { default as MovimientosPage } from './ui/MovimientosPage'
+export { default as MovimientosProvider } from './logic/MovimientosProvider'
+export { useMovimientos } from './logic/useMovimientos'
+export { default as MovimientoForm } from './ui/MovimientoForm'
