@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import MensajeError from './MensajeError'
 
 interface Props {
   etiqueta: string
@@ -18,11 +19,7 @@ export default function CampoFormulario({ etiqueta, htmlFor, idError, error, chi
         {etiqueta}
       </label>
       {children}
-      {error && (
-        <p id={idError} className="text-xs font-medium text-gasto">
-          {error}
-        </p>
-      )}
+      <MensajeError id={idError} mensaje={error} />
     </div>
   )
 }

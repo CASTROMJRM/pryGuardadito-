@@ -7,6 +7,7 @@ import { useMovimientos } from '../logic/useMovimientos'
 import { FECHA_MINIMA, MAX_DESCRIPCION, categoriasCompatibles } from '../logic/validarMovimiento'
 import type { CampoMovimiento, DatosMovimiento, ErroresMovimiento } from '../logic/validarMovimiento'
 import CampoFormulario from './CampoFormulario'
+import MensajeError from './MensajeError'
 
 const CAMPO =
   'h-10 w-full rounded-md border bg-superficie px-3 text-sm text-tinta outline-none placeholder:text-texto-suave focus:border-primario'
@@ -26,11 +27,15 @@ export default function MovimientoForm() {
   const formRef = useRef<HTMLFormElement>(null)
   const enviando = useRef(false)
 
+  const primeraCategoria = (t: TipoMovimiento) => categoriasCompatibles(categorias, t)[0]?.nombre ?? ''
+  const idCampo = (campo: CampoMovimiento) => `${base}-${campo}`
+  const idError = (campo: CampoMovimiento) => `${base}-${campo}-error`
+
   const [datos, setDatos] = useState<DatosMovimiento>(() => ({
     descripcion: '',
     monto: '',
     tipo: 'gasto',
-    categoria: categoriasCompatibles(categorias, 'gasto')[0]?.nombre ?? '',
+    categoria: primeraCategoria('gasto'),
     fecha: hoy,
   }))
   const [errores, setErrores] = useState<ErroresMovimiento>({})
@@ -38,11 +43,17 @@ export default function MovimientoForm() {
 
   /** Atributos de accesibilidad y estilo de un campo según su error. */
   const control = (campo: CampoMovimiento) => ({
-    id: `${base}-${campo}`,
+    id: idCampo(campo),
     'data-campo': campo,
     'aria-invalid': errores[campo] ? true : undefined,
-    'aria-describedby': errores[campo] ? `${base}-${campo}-error` : undefined,
+    'aria-describedby': errores[campo] ? idError(campo) : undefined,
     className: `${CAMPO} ${errores[campo] ? 'border-gasto' : 'border-borde'}`,
+  })
+
+  const props = (campo: CampoMovimiento) => ({
+    htmlFor: idCampo(campo),
+    idError: idError(campo),
+    error: errores[campo],
   })
 
   function cambiar(cambios: Partial<DatosMovimiento>) {
@@ -55,7 +66,7 @@ export default function MovimientoForm() {
   }
 
   function cambiarTipo(nuevo: TipoMovimiento) {
-    cambiar({ tipo: nuevo, categoria: categoriasCompatibles(categorias, nuevo)[0]?.nombre ?? '' })
+    cambiar({ tipo: nuevo, categoria: primeraCategoria(nuevo) })
   }
 
   function guardar(e: FormEvent) {
@@ -74,12 +85,6 @@ export default function MovimientoForm() {
     const primero = ORDEN.find((campo) => resultado.errores[campo])
     formRef.current?.querySelector<HTMLElement>(`[data-campo="${primero}"]`)?.focus()
   }
-
-  const props = (campo: CampoMovimiento) => ({
-    htmlFor: `${base}-${campo}`,
-    idError: `${base}-${campo}-error`,
-    error: errores[campo],
-  })
 
   return (
     <Modal titulo="Registrar movimiento" onCerrar={cerrarFormulario}>
@@ -110,7 +115,7 @@ export default function MovimientoForm() {
           <div
             role="group"
             aria-label="Tipo"
-            aria-describedby={errores.tipo ? `${base}-tipo-error` : undefined}
+            aria-describedby={errores.tipo ? idError('tipo') : undefined}
             className="flex gap-2"
           >
             {TIPOS.map(({ valor, texto }, i) => (
@@ -126,11 +131,7 @@ export default function MovimientoForm() {
               </Button>
             ))}
           </div>
-          {errores.tipo && (
-            <p id={`${base}-tipo-error`} className="text-xs font-medium text-gasto">
-              {errores.tipo}
-            </p>
-          )}
+          <MensajeError id={idError('tipo')} mensaje={errores.tipo} />
         </div>
         <CampoFormulario etiqueta="Categoría" {...props('categoria')}>
           <select value={datos.categoria} onChange={(e) => cambiar({ categoria: e.target.value })} {...control('categoria')}>
