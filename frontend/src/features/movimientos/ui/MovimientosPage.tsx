@@ -8,6 +8,7 @@ import type { FiltroTipo } from '../logic/useFiltroMovimientos'
 import { useMovimientos } from '../logic/useMovimientos'
 import FiltrosMovimientos from './FiltrosMovimientos'
 import MovementRow from './MovementRow'
+import SinResultados from './SinResultados'
 
 export default function MovimientosPage() {
   const { movimientos, hoy, abrirFormulario } = useMovimientos()
@@ -15,6 +16,11 @@ export default function MovimientosPage() {
   const [tipo, setTipo] = useState<FiltroTipo>('todos')
   const { filtrados, totalGastos, totalIngresos } = useFiltroMovimientos(movimientos, busqueda, tipo)
   const cantidad = `${filtrados.length} ${filtrados.length === 1 ? 'movimiento' : 'movimientos'}`
+
+  function limpiarFiltros() {
+    setBusqueda('')
+    setTipo('todos')
+  }
 
   return (
     <>
@@ -36,7 +42,7 @@ export default function MovimientosPage() {
             ))}
           </ul>
         ) : (
-          <p className="py-10 text-center text-sm text-texto-suave">No hay movimientos que coincidan con tu búsqueda.</p>
+          <SinResultados busqueda={busqueda} onLimpiar={limpiarFiltros} />
         )}
       </Card>
     </>
